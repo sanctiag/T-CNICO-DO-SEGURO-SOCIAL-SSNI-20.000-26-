@@ -3,19 +3,67 @@
 <head>
 <meta charset="UTF-8">
 <style>
-  div {color:write; }
-  body { background-color: #06241b; color: #ffffff; font-family: sans-serif; display: flex; flex-direction: column; align-items: center; padding: 30px; }
-  .card { background-color: #0f4c3a; color: #ffffff; width: 420px; min-height: 150px; border: 2px solid #2e8b57; border-radius: 12px; padding: 20px; margin: 12px; cursor: pointer; display: flex; flex-direction: column; justify-content: center; text-align: center; box-shadow: 0 4px 10px rgba(0,0,0,0.4); }
-  .tag { font-size: 12px; color: #a3e4c1; text-transform: uppercase; margin-bottom: 10px; }
-  .texto { font-size: 18px; line-height: 1.5; }
+  body { 
+    background-color: #06241b; 
+    color: #ffffff; 
+    font-family: sans-serif; 
+    display: flex; 
+    flex-direction: column; 
+    align-items: center; 
+    padding: 30px; 
+  }
+  .card { 
+    background-color: #0f4c3a; 
+    color: #ffffff; 
+    width: 420px; 
+    min-height: 150px; 
+    border: 2px solid #2e8b57; 
+    border-radius: 12px; 
+    padding: 20px; 
+    margin: 12px; 
+    cursor: pointer; 
+    display: flex; 
+    flex-direction: column; 
+    justify-content: center; 
+    text-align: center; 
+    box-shadow: 0 4px 10px rgba(0,0,0,0.4); 
+  }
+  .tag { 
+    font-size: 12px; 
+    color: #a3e4c1; 
+    text-transform: uppercase; 
+    margin-bottom: 10px; 
+  }
+  .texto { 
+    font-size: 18px; 
+    line-height: 1.5; 
+  }
+  /* Estilo adicionado para o botão Menu */
+  .btn {
+    display: inline-block;
+    background-color: #2e8b57;
+    color: #ffffff;
+    text-decoration: none;
+    font-weight: bold;
+    font-size: 16px;
+    padding: 12px 28px;
+    border-radius: 8px;
+    margin-top: 20px;
+    border: 2px solid #a3e4c1;
+    transition: background-color 0.2s, transform 0.1s;
+  }
+  .btn:hover {
+    background-color: #3cb371;
+    transform: scale(1.03);
+  }
 </style>
 </head>
 <body>
   <h2>Revisão INSS — Clique no cartão para virar</h2>
-  <div id="deck"></div>
-  <a href="index.html" class="btn">Menu</a>
   
-
+  <div id="deck"></div>
+  
+  <a href="index.html" class="btn">← Voltar ao Menu</a>
 
   <script>
     const cards = [
@@ -40,8 +88,5 @@
       deck.appendChild(div);
     });
   </script>
-  <div>     <a href="index.html" class="btn">Menu</a>
-</div>
-
 </body>
 </html>
