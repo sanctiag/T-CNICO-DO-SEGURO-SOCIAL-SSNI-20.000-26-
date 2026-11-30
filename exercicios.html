@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Projeto INSS — Prática de Exercícios</title>
+<style>
+  body {
+    background-color: #16181d;
+    color: #ffffff;
+    font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 35px 15px 50px;
+    margin: 0;
+    min-height: 100vh;
+  }
+  h1 {
+    color: #7aa2f7;
+    text-align: center;
+    margin-bottom: 8px;
+    font-size: 24px;
+  }
+  p {
+    color: #a9b1d6;
+    text-align: center;
+    margin-bottom: 30px;
+    font-size: 15px;
+  }
+  .menu {
+    width: 100%;
+    max-width: 460px;
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+  }
+  .btn {
+    background-color: #1b2838;
+    color: #ffffff;
+    text-decoration: none;
+    padding: 20px 22px;
+    border: 2px solid #2b4c7e;
+    border-radius: 12px;
+    font-size: 17px;
+    font-weight: bold;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    transition: 0.2s;
+    gap: 12px;
+  }
+  .btn:hover {
+    background-color: #23364d;
+    border-color: #4a7ec7;
+    transform: translateY(-2px);
+  }
+  .badge {
+    background-color: #2b4c7e;
+    color: #ffffff;
+    font-size: 12px;
+    padding: 5px 12px;
+    border-radius: 20px;
+    white-space: nowrap;
+  }
+  .btn-voltar {
+    margin-top: 36px;
+    background-color: #1e2026;
+    color: #a9b1d6;
+    text-decoration: none;
+    padding: 14px 28px;
+    border: 1.5px solid #363a45;
+    border-radius: 12px;
+    font-size: 15px;
+    font-weight: bold;
+    transition: 0.2s;
+  }
+  .btn-voltar:hover {
+    border-color: #7aa2f7;
+    color: #ffffff;
+  }
+</style>
+</head>
+<body>
+  <h1>Prática de Questões — INSS</h1>
+  <p>Escolha a plataforma para treinar questões da banca Cebraspe</p>
+
+  <div class="menu">
+    <a href="https://qconcursos.com" target="_blank" rel="noopener noreferrer" class="btn">
+      <span>1. Qconcursos (Filtro Técnico INSS)</span>
+      <span class="badge">Acessar ↗</span>
+    </a>
+
+    <a href="https://grancursosonline.com.br" target="_blank" rel="noopener noreferrer" class="btn">
+      <span>2. Gran Questões (Simulados Grátis)</span>
+      <span class="badge">Acessar ↗</span>
+    </a>
+  </div>
+
+  <a href="index.html" class="btn-voltar">← Menu Principal</a>
+</body>
+</html>
