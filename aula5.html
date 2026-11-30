@@ -1,0 +1,361 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Aula 5 — Dependentes do INSS (Foco TDAH)</title>
+<style>
+  :root, [data-theme="petroleo"] {
+    --bg-main: #0f171a;
+    --bg-card: #182529;
+    --bg-card-back: #203136;
+    --text-main: #eef2f3;
+    --text-muted: #9eb0b5;
+    --accent: #74c0fc;
+    --alert: #ffd43b;
+    --border: #2c4047;
+  }
+
+  [data-theme="ardosia"] {
+    --bg-main: #18191c;
+    --bg-card: #24262b;
+    --bg-card-back: #2e3138;
+    --text-main: #f1f3f5;
+    --text-muted: #adb5bd;
+    --accent: #a5d8ff;
+    --alert: #ffe066;
+    --border: #3b3f47;
+  }
+
+  [data-theme="areia"] {
+    --bg-main: #23201d;
+    --bg-card: #302c28;
+    --bg-card-back: #3d3833;
+    --text-main: #f5f0eb;
+    --text-muted: #c2b8ae;
+    --accent: #8ce99a;
+    --alert: #ffc078;
+    --border: #4f4841;
+  }
+
+  * { box-sizing: border-box; }
+
+  body {
+    background-color: var(--bg-main);
+    color: var(--text-main);
+    font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+    margin: 0;
+    padding: 24px 16px 60px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    line-height: 1.55;
+    transition: background-color 0.25s ease, color 0.25s ease;
+  }
+
+  .container { width: 100%; max-width: 650px; }
+
+  .theme-bar {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 20px;
+    flex-wrap: wrap;
+  }
+
+  .theme-label { font-size: 13px; color: var(--text-muted); margin-right: 4px; }
+
+  .theme-btn {
+    background-color: var(--bg-card);
+    color: var(--text-main);
+    border: 1.5px solid var(--border);
+    padding: 6px 12px;
+    border-radius: 20px;
+    font-size: 12px;
+    font-weight: 600;
+    cursor: pointer;
+  }
+
+  .theme-btn.active {
+    border-color: var(--accent);
+    color: var(--accent);
+    background-color: var(--bg-card-back);
+  }
+
+  header { text-align: center; margin-bottom: 20px; }
+  h1 { color: var(--accent); font-size: 24px; margin: 0 0 6px; }
+  .subtitle { color: var(--text-muted); font-size: 15px; margin: 0; }
+
+  .filters {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 8px;
+    margin-bottom: 26px;
+  }
+
+  .filter-btn {
+    background-color: var(--bg-card);
+    color: var(--text-main);
+    border: 1.5px solid var(--border);
+    padding: 9px 14px;
+    border-radius: 10px;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+  }
+
+  .filter-btn:hover { border-color: var(--accent); }
+  .filter-btn.active {
+    background-color: var(--accent);
+    color: #0b1317;
+    border-color: var(--accent);
+  }
+
+  #deck { display: flex; flex-direction: column; gap: 16px; }
+
+  .flashcard {
+    background-color: var(--bg-card);
+    border: 2px solid var(--border);
+    border-radius: 16px;
+    padding: 26px 24px;
+    min-height: 215px;
+    cursor: pointer;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    box-shadow: 0 6px 16px rgba(0, 0, 0, 0.25);
+    transition: transform 0.12s ease, border-color 0.2s ease, background-color 0.2s ease;
+    user-select: none;
+  }
+
+  .flashcard:hover { border-color: var(--accent); }
+  .flashcard.flipped {
+    background-color: var(--bg-card-back);
+    border-color: var(--alert);
+  }
+
+  .card-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 14px;
+    border-bottom: 1px solid var(--border);
+    padding-bottom: 8px;
+  }
+
+  .cat-label {
+    font-size: 12px;
+    font-weight: bold;
+    color: var(--accent);
+    text-transform: uppercase;
+    letter-spacing: 0.8px;
+  }
+
+  .side-label {
+    font-size: 11px;
+    font-weight: bold;
+    padding: 4px 10px;
+    border-radius: 12px;
+    text-transform: uppercase;
+  }
+
+  .side-front { background-color: rgba(116, 192, 252, 0.15); color: var(--accent); }
+  .side-back { background-color: rgba(255, 212, 59, 0.15); color: var(--alert); }
+
+  .card-content { font-size: 18px; text-align: center; margin: auto 0; }
+  .card-content strong { color: #ffffff; }
+
+  .pegadinha {
+    display: block;
+    margin-top: 12px;
+    padding-top: 10px;
+    border-top: 1px dashed var(--border);
+    color: var(--alert);
+    font-size: 15px;
+  }
+
+  .card-hint {
+    text-align: center;
+    font-size: 12px;
+    color: var(--text-muted);
+    margin-top: 14px;
+  }
+
+  .footer-nav {
+    display: flex;
+    justify-content: center;
+    gap: 14px;
+    flex-wrap: wrap;
+    margin-top: 34px;
+  }
+
+  .btn-nav {
+    background-color: var(--bg-card);
+    color: var(--accent);
+    text-decoration: none;
+    padding: 15px 28px;
+    border: 2px solid var(--accent);
+    border-radius: 12px;
+    font-size: 16px;
+    font-weight: bold;
+  }
+
+  .btn-nav:hover { background-color: var(--accent); color: #0b1317; }
+</style>
+</head>
+<body>
+
+<div class="container">
+  <div class="theme-bar" id="themeBar">
+    <span class="theme-label">Tom neutro:</span>
+    <button type="button" class="theme-btn active" data-set-theme="petroleo">Ardósia Azulada</button>
+    <button type="button" class="theme-btn" data-set-theme="ardosia">Grafite Neutro</button>
+    <button type="button" class="theme-btn" data-set-theme="areia">Café / Areia Escura</button>
+  </div>
+
+  <header>
+    <h1>Aula 5 — Dependentes do INSS</h1>
+    <p class="subtitle">Filtre por tema e toque no cartão para testar a memória</p>
+  </header>
+
+  <div class="filters" id="filterBar">
+    <button type="button" class="filter-btn active" data-filter="todos">Todos (8)</button>
+    <button type="button" class="filter-btn" data-filter="classes">Classes e Rateio</button>
+    <button type="button" class="filter-btn" data-filter="regras">Idade e Ex-Cônjuge</button>
+    <button type="button" class="filter-btn" data-filter="duracao">Duração da Pensão</button>
+  </div>
+
+  <div id="deck"></div>
+
+  <div class="footer-nav">
+    <a href="index.html" class="btn-nav">← Menu Principal</a>
+  </div>
+</div>
+
+<script>
+  document.addEventListener("DOMContentLoaded", function() {
+    const cardsData = [
+      {
+        id: 0,
+        cat: "classes",
+        titulo: "Hierarquia das 3 Classes",
+        f: "Quais são as 3 classes de dependentes do INSS e como funciona a preferência entre elas?",
+        v: "<strong>Classe 1:</strong> Cônjuge, companheiro e filho (<21, inválido ou deficiente).<br><strong>Classe 2:</strong> Pais.<br><strong>Classe 3:</strong> Irmão (<21, inválido ou deficiente).<span class='pegadinha'>⚡ Existindo alguém na Classe 1, as Classes 2 e 3 NÃO recebem nada.</span>"
+      },
+      {
+        id: 1,
+        cat: "classes",
+        titulo: "Dependência Presumida x Comprovada",
+        f: "Quais dependentes têm dependência econômica PRESUMIDA e quais precisam COMPROVAR?",
+        v: "<strong>Classe 1:</strong> Dependência PRESUMIDA (não precisa provar).<br><strong>Classes 2 e 3:</strong> Dependência COMPROVADA (exige prova documental).<span class='pegadinha'>⚡ Exceção na Classe 1: Enteado e menor tutelado precisam comprovar dependência!</span>"
+      },
+      {
+        id: 2,
+        cat: "classes",
+        titulo: "Rateio do Benefício",
+        f: "Se o segurado deixa cônjuge e dois filhos menores de 21 anos, como o benefício é dividido?",
+        v: "Como todos pertencem à <strong>mesma classe (Classe 1)</strong>, o valor da pensão é dividido em <strong>partes iguais</strong> (1/3 para cada)."
+      },
+      {
+        id: 3,
+        cat: "regras",
+        titulo: "Limite de 21 Anos (Universitário)",
+        f: "Filho ou irmão matriculado em curso superior (faculdade) mantém a condição de dependente do INSS até os 24 anos?",
+        v: "<strong>NÃO!</strong> No INSS a dependência encerra exatamente aos <strong>21 anos</strong> (salvo invalidez ou deficiência grave/intelectual/mental)."
+      },
+            {
+        id: 4,
+        cat: "regras",
+        titulo: "Ex-Cônjuge / Divorciado",
+        f: "Em qual situação o ex-cônjuge divorciado tem direito a receber pensão por morte?",
+        v: "Quando <strong>recebia pensão alimentícia</strong> (ou comprovar necessidade econômica superveniente). Ele concorre na <strong>Classe 1 em igualdade</strong> com o cônjuge atual."
+      },
+      {
+        id: 5,
+        cat: "regras",
+        titulo: "Emancipação",
+        f: "A emancipação antes dos 21 anos faz o filho perder a qualidade de dependente? Há exceção?",
+        v: "<strong>Sim, perde a dependência</strong> (casamento, cargo público efetivo, etc.).<span class='pegadinha'>⚡ Exceção: Filho ou irmão INVÁLIDO que se emancipa por colação de grau em ensino superior NÃO perde o benefício.</span>"
+      },
+      {
+        id: 6,
+        cat: "duracao",
+        titulo: "Pensão por Apenas 4 Meses",
+        f: "Quando o cônjuge ou companheiro recebe pensão por morte por apenas 4 meses?",
+        v: "Quando o casamento/união estável durou <strong>menos de 2 anos</strong> OU o segurado tinha <strong>menos de 18 contribuições</strong>.<span class='pegadinha'>⚡ Exceção: Se a morte foi por ACIDENTE de qualquer natureza, dispensa esses prazos e usa a tabela de idade.</span>"
+      },
+      {
+        id: 7,
+        cat: "duracao",
+        titulo: "Pensão Vitalícia",
+        f: "Quais são os 3 requisitos para o cônjuge/companheiro ter direito à pensão por morte VITALÍCIA?",
+        v: "1. <strong>18 ou mais contribuições</strong> do segurado;<br>2. <strong>2 anos ou mais</strong> de casamento/união estável;<br>3. Cônjuge sobrevivente ter <strong>45 anos ou mais</strong> na data do óbito."
+      }
+    ];
+
+    const deck = document.getElementById("deck");
+    const filterBar = document.getElementById("filterBar");
+    const themeBar = document.getElementById("themeBar");
+    const estadoVirado = {};
+
+    function renderizarCards(filtro) {
+      deck.innerHTML = "";
+      const lista = filtro === "todos" 
+        ? cardsData 
+        : cardsData.filter(item => item.cat === filtro);
+
+      lista.forEach(item => {
+        const isFlipped = !!estadoVirado[item.id];
+        const cardEl = document.createElement("div");
+        cardEl.className = isFlipped ? "flashcard flipped" : "flashcard";
+        cardEl.setAttribute("data-id", item.id);
+
+        cardEl.innerHTML = `
+          <div class="card-top">
+            <span class="cat-label">${item.titulo}</span>
+            <span class="side-label ${isFlipped ? "side-back" : "side-front"}">
+              ${isFlipped ? "Resposta" : "Pergunta"}
+            </span>
+          </div>
+          <div class="card-content">${isFlipped ? item.v : item.f}</div>
+          <div class="card-hint">Toque no cartão para ${isFlipped ? "voltar à pergunta" : "revelar a resposta"}</div>
+        `;
+
+        deck.appendChild(cardEl);
+      });
+    }
+
+    deck.addEventListener("click", function(e) {
+      const cardEl = e.target.closest(".flashcard");
+      if (!cardEl) return;
+      const id = cardEl.getAttribute("data-id");
+      estadoVirado[id] = !estadoVirado[id];
+      const filtroAtivo = filterBar.querySelector(".active").getAttribute("data-filter");
+      renderizarCards(filtroAtivo);
+    });
+
+    filterBar.addEventListener("click", function(e) {
+      const btn = e.target.closest(".filter-btn");
+      if (!btn) return;
+      filterBar.querySelectorAll(".filter-btn").forEach(b => b.classList.remove("active"));
+      btn.classList.add("active");
+      renderizarCards(btn.getAttribute("data-filter"));
+    });
+
+    themeBar.addEventListener("click", function(e) {
+      const btn = e.target.closest(".theme-btn");
+      if (!btn) return;
+      themeBar.querySelectorAll(".theme-btn").forEach(b => b.classList.remove("active"));
+      btn.classList.add("active");
+      document.documentElement.setAttribute("data-theme", btn.getAttribute("data-set-theme"));
+    });
+
+    renderizarCards("todos");
+  });
+</script>
+
+</body>
+</html>
+
