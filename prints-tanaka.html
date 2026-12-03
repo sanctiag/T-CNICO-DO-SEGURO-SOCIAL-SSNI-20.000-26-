@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Questões em Print — Prof. Eduardo Tanaka</title>
+<style>
+  :root, [data-theme="petroleo"] {
+    --bg-main: #0f171a;
+    --bg-card: #182529;
+    --text-main: #eef2f3;
+    --text-muted: #9eb0b5;
+    --accent: #74c0fc;
+    --border: #2c4047;
+  }
+
+  [data-theme="ardosia"] {
+    --bg-main: #18191c;
+    --bg-card: #24262b;
+    --text-main: #f1f3f5;
+    --text-muted: #adb5bd;
+    --accent: #a5d8ff;
+    --border: #3b3f47;
+  }
+
+  [data-theme="areia"] {
+    --bg-main: #23201d;
+    --bg-card: #302c28;
+    --text-main: #f5f0eb;
+    --text-muted: #c2b8ae;
+    --accent: #8ce99a;
+    --border: #4f4841;
+  }
+
+  * {
+    box-sizing: border-box;
+  }
+
+  body {
+    background-color: var(--bg-main);
+    color: var(--text-main);
+    font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+    margin: 0;
+    padding: 28px 16px 60px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    transition: background-color 0.25s ease, color 0.25s ease;
+  }
+
+  /* Largura focada entre 600px e 800px */
+  .container {
+    width: 100%;
+    max-width: 750px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+  }
+
+  .theme-bar {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 20px;
+    flex-wrap: wrap;
+  }
+
+  .theme-label {
+    font-size: 13px;
+    color: var(--text-muted);
+  }
+
+  .theme-btn {
+    background-color: var(--bg-card);
+    color: var(--text-main);
+    border: 1.5px solid var(--border);
+    padding: 6px 12px;
+    border-radius: 20px;
+    font-size: 12px;
+    font-weight: 600;
+    cursor: pointer;
+  }
+
+  .theme-btn.active {
+    border-color: var(--accent);
+    color: var(--accent);
+  }
+
+  header {
+    text-align: center;
+    margin-bottom: 26px;
+  }
+
+  h1 {
+    color: var(--accent);
+    font-size: 24px;
+    margin: 0 0 6px;
+  }
+
+  .subtitle {
+    color: var(--text-muted);
+    font-size: 15px;
+    margin: 0;
+  }
+
+  /* Galeria Vertical */
+  .galeria {
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    gap: 28px;
+  }
+
+  .print-card {
+    background-color: var(--bg-card);
+    border: 2px solid var(--border);
+    border-radius: 16px;
+    padding: 18px;
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.3);
+  }
+
+  .print-titulo {
+    font-size: 14px;
+    font-weight: bold;
+    color: var(--accent);
+    text-transform: uppercase;
+    letter-spacing: 0.8px;
+    margin-bottom: 12px;
+    padding-bottom: 8px;
+    border-bottom: 1px solid var(--border);
+  }
+
+  .print-card img {
+    width: 100%;
+    min-width: 280px;
+    max-width: 720px; /* Garante visualização nítida dentro da faixa 600px-800px no PC */
+    height: auto;
+    display: block;
+    margin: 0 auto;
+    border-radius: 10px;
+    border: 1px solid var(--border);
+  }
+
+  .footer-nav {
+    margin-top: 36px;
+    display: flex;
+    justify-content: center;
+  }
+
+  .btn-nav {
+    background-color: var(--bg-card);
+    color: var(--accent);
+    text-decoration: none;
+    padding: 15px 30px;
+    border: 2px solid var(--accent);
+    border-radius: 12px;
+    font-size: 16px;
+    font-weight: bold;
+    transition: 0.2s;
+  }
+
+  .btn-nav:hover {
+    background-color: var(--accent);
+    color: #0b1317;
+  }
+</style>
+</head>
+<body>
+
+<div class="container">
+  <div class="theme-bar" id="themeBar">
+    <span class="theme-label">Tom neutro:</span>
+    <button type="button" class="theme-btn active" data-set-theme="petroleo">Ardósia Azulada</button>
+    <button type="button" class="theme-btn" data-set-theme="ardosia">Grafite Neutro</button>
+    <button type="button" class="theme-btn" data-set-theme="areia">Café / Areia Escura</button>
+  </div>
+
+  <header>
+    <h1>Prints de Questões — Prof. Eduardo Tanaka</h1>
+    <p class="subtitle">Revisão visual das questões resolvidas nas videoaulas</p>
+  </header>
+
+  <main class="galeria">
+    <!-- Imagem 1 -->
+    <div class="print-card">
+      <div class="print-titulo">Questão 01 — Princípio da Solidariedade (CESPE)</div>
+      <img src="print1.png" alt="Questão CESPE sobre Princípio da Solidariedade">
+    </div>
+
+    <!-- Imagem 2 -->
+    <div class="print-card">
+      <div class="print-titulo">Questão 02 — Organização da Seguridade Social (ESAF)</div>
+      <img src="print2.png" alt="Questão ESAF sobre Seguridade Social">
+    </div>
+
+    <!-- Imagem 3 -->
+    <div class="print-card">
+      <div class="print-titulo">Questão 03 — Pilares da Seguridade Social (CESPE/CEBRASPE)</div>
+      <img src="print3.png" alt="Questão CESPE sobre Saúde, Assistência e Previdência">
+    </div>
+  </main>
+
+  <div class="footer-nav">
+    <a href="index.html" class="btn-nav">← Menu Principal</a>
+  </div>
+</div>
+
+<script>
+  document.getElementById("themeBar").addEventListener("click", function(e) {
+    const btn = e.target.closest(".theme-btn");
+    if (!btn) return;
+    document.querySelectorAll(".theme-btn").forEach(b => b.classList.remove("active"));
+    btn.classList.add("active");
+    document.documentElement.setAttribute("data-theme", btn.getAttribute("data-set-theme"));
+  });
+</script>
+
+</body>
+</html>
+
